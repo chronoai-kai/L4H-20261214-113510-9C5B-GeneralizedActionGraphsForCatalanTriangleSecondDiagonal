@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the guarded second term is zero and the first is one.",
+      "clause": "birth-count",
+      "conclusion": "Subtracting the coefficient with lower index n−1 gives the source count as a natural number. Nat subtraction therefore gives the intended difference.",
+      "definitions": "With row r = n + 2 and column k = n in Definition 3.1, C(r,k) is 3/(n+3) times the binomial coefficient with upper index 2n+2 and lower index n.",
+      "dependencies": "Definition 3.1, the diagonal indexing before Example 3.6 and Nat.choose.",
+      "hypotheses": "For n ≥ 1 the ratio of the binomial with lower index n−1 to the one with lower index n is n/(n+3). The latter coefficient is positive and the ratio is at most one.",
+      "nonvacuity": "The sequence begins 1, 3, 9, 28, 90 and has a positive count in every stage.",
+      "quantifiers": "The sequence is defined for every natural number n.",
+      "scope_and_credit": "These are the second diagonal entries used in the authors’ question. The later written construction independently obtains their generating function A(x)³.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at zero and the graph family has stages at all natural indices.",
+      "clause": "existence",
+      "conclusion": "The Lean declaration asserts existence of the whole sequence satisfying the conditions jointly.",
+      "definitions": "G_n is represented by vertices n with the inherited edge and label maps.",
+      "dependencies": "The unnumbered question on p. 13 and the three axioms in Definition 1.7.",
+      "hypotheses": "The graph family is finite at each stage and extends through nested vertex sets. The maps describe an arbitrary family through its rooted tree structure.",
+      "nonvacuity": "The source requires a singleton initial stage and the witness has a root in every stage.",
+      "quantifiers": "One sequence of stages, one root, and shared parent and label maps are existentially quantified. The same witnesses serve every axiom and stage.",
+      "scope_and_credit": "The eight paper authors posed the question. The corpus review supplies a paper witness using finite words, with A(x)³ counting births and the prefix structure implementing the two remaining axioms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root reaches itself in zero steps and has no incoming edge. Values of the maps on unused natural numbers impose no conditions on stages.",
+      "clause": "rooted-trees",
+      "conclusion": "Parent closure and eventual arrival at the root give a connected outward rooted tree and exclude directed cycles. Conversely, numbering the vertices of the nested outward rooted trees gives these parent and label maps.",
+      "definitions": "The edge predicate uses the unique parent of each vertex other than the root and orients the edge from parent to child. A finite stage is represented by a Finset.",
+      "dependencies": "Frozen README, Definition 1.5, and Target.lean lines 13–14, 34, and 40–41.",
+      "hypotheses": "The singleton root starts at stage zero and persists by nesting. Its parent is fixed to itself for iteration, and IsEdge excludes edges whose destination is the root.",
+      "nonvacuity": "Every stage contains the common root.",
+      "quantifiers": "For every n and every vertex v in vertices n, its parent is in the same stage and some finite number of parent steps reaches the common root.",
+      "scope_and_credit": "This representation formalizes the paper’s rooted-tree convention and allows any witnessing family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive step uses n = 0, so it adds birthCount 1 = 3. The root’s self-parent value creates no edge.",
+      "clause": "axiom-1",
+      "conclusion": "There is one root vertex with label zero and no edges at stage zero. Every positive stage retains the prior graph and adds exactly the specified number of distinct vertices with the stage label.",
+      "definitions": "The new vertices are the finite-set difference. Shared label and parent maps preserve old labels and edges. Parent closure at the old stage keeps each old nonroot vertex attached to its old parent.",
+      "dependencies": "Definition 1.7 Axiom 1, birthCount and IsEdge.",
+      "hypotheses": "The old set lies in the new set and the target requires the card of the difference to equal birthCount (n + 1).",
+      "nonvacuity": "The singleton base is explicit and all positive-stage counts are positive.",
+      "quantifiers": "The initial condition is explicit. For every n ≥ 0 the step to n + 1 counts all new vertices and assigns each of them label n + 1.",
+      "scope_and_credit": "The paper poses the birth condition. In the corpus proof the weighted-word count has generating function 1/(1−Z) = A³, giving the required cardinalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton leaf subtree admits k = 0. At the common root the whole current tree admits k = n, including the base stage.",
+      "clause": "axiom-2",
+      "conclusion": "Each rooted subtree is isomorphic to a stage in the allowed range, with the correspondence of roots, directed edges and labels checked by the helper.",
+      "definitions": "vertices k is the source stage. The destination is the full rooted induced subtree of vertices n at v, with the isomorphism defined by HasShiftedSubtree.",
+      "dependencies": "Definitions 1.5 and 1.7, the discussion before Figure 7, and the helper HasShiftedSubtree.",
+      "hypotheses": "The target assumes v belongs to the current stage and requires k ≤ n. Membership and parent closure keep all relevant edges in the current stage.",
+      "nonvacuity": "Every stage has the root and hence an instance of the subtree obligation.",
+      "quantifiers": "For every natural n and every v in G_n, there exists a natural k bounded by n. The target keeps k existential.",
+      "scope_and_credit": "This is the authors’ subtree requirement. The corpus word construction witnesses k = n − label(v) by taking suffix words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero steps include v in its own subtree. Iteration after reaching the global root stays there, which contributes only vertices already reachable from the root.",
+      "clause": "axiom-2-isomorphism",
+      "conclusion": "The map is a rooted bijection preserving and reflecting directed edges. All vertex labels shift by label v, as required by the frozen equation.",
+      "definitions": "IsSubtreeVertex requires membership in the current stage and some number of parent steps to v. Under the tree conditions this is exactly v and its directed descendants. IsEdge gives the induced edges on each subtype.",
+      "dependencies": "Definition 1.5, Definition 1.7 Axiom 2, p. 16 before Figure 7, and IsSubtreeVertex on Target.lean lines 17–18.",
+      "hypotheses": "The earlier root belongs to the earlier stage and maps to v. Every earlier vertex has an image and every subtree vertex is reached through the equivalence.",
+      "nonvacuity": "The isomorphism has an actual root image and applies at the roots and leaves as well as interior vertices.",
+      "quantifiers": "The equivalence is between the full subtype of earlier vertices and the full subtree subtype. The edge condition ranges over both earlier vertices a and b, and the label condition ranges over every earlier vertex.",
+      "scope_and_credit": "The source illustrates uniform upward shifts. The later written proof supplies the map w ↦ vw and its inverse, which removes the prefix v.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single vertex of G₀ has no outgoing edges and has label zero.",
+      "clause": "axiom-3",
+      "conclusion": "The label of each such leaf equals n.",
+      "definitions": "A leaf is a vertex with no outgoing edge in the current stage.",
+      "dependencies": "Definition 1.7 Axiom 3 and the edge predicate IsEdge.",
+      "hypotheses": "Membership in vertices n and the absence of an IsEdge from v to any w in vertices n trigger the condition.",
+      "nonvacuity": "A finite nonempty rooted tree has a leaf. In the finite-word witness every vertex of smaller weight extends by a weight-one letter, and each vertex of weight n is a leaf.",
+      "quantifiers": "For every n and every vertex v of G_n, the implication checks absence of outgoing edges to all vertices in that stage.",
+      "scope_and_credit": "This is the authors’ leaf condition. The corpus proof verifies it using the positive weight-one multiplicity z₁ = 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd4989fa19f8aade81baba1a6c00b4c863a00e16d1928e726080491e4dd61810",
+  "repository": "lean4human/L4H-20261214-113510-9C5B-GeneralizedActionGraphsForCatalanTriangleSecondDiagonal",
+  "reviewer_operation": "site-review-vgHhH35S0H1PHwEv7GBXxPmxQmFo7VH4DkBoNO0cjSk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed and PDF p. 13 of arXiv v1, the authors leave construction or impossibility for the second diagonal as future work. The definition and indexing on pp. 9 and 12 determine the birth sequence, including its initial value. Definition 1.7 on p. 4 supplies the three requirements, Definition 1.5 on p. 3 specifies the entire induced subtree, and the example before Figure 7 on p. 16 supports the shift convention. Since the root of each G_k has label zero and maps to v, the common shift equals the label of v. The frozen statement covers the stage-zero graph, old graph preservation and all births, the rooted induced isomorphism and its label equation, and every leaf in every stage. The registered public source citation, locator, date and eight proposers agree with the pinned paper. The later written construction has a separate registered citation identifying local paper-proof.md. Its generating-function identity gives the birth counts, concatenation gives the shifted subtree bijection, and the weight-one letters give the leaf condition.",
+  "source_digest": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e",
+  "target_id": "proposition"
+}

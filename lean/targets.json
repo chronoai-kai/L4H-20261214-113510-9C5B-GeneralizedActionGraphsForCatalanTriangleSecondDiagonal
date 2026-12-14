@@ -12,25 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a0b534829251401f10f9edb6027c10d36fb0570f005e6cd86f624a4ec3977359",
-      "source": {
-        "revision": "b1f5b454f600f24dfafad9e790b2a2e7fe281351",
-        "path": "README.md",
-        "sha256": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e",
-        "authors": [
-          "Drew Caldwell",
-          "Ali Cochran",
-          "Nathan Glisson",
-          "Bryce Jennings",
-          "Katy McDicken",
-          "Luke Proctor",
-          "Sarah Klanderman",
-          "Amelia Tebbe"
-        ],
-        "locator": "Section 3.2, printed page and PDF page 13, the unnumbered question after the proof of Proposition 3.7.",
-        "prior_credit": "Caldwell and coauthors pose the question in arXiv v1. The Caldwell corpus review gives the generating function and the construction by vertex age. The accompanying written proof spells out the vertices as finite words and proves all three axioms."
-      },
       "reading": {
         "en": {
           "statement": "Let $C(r,k)$ denote the entry in row $r$ and column $k$ of Catalan’s triangle. The second diagonal in the paper has entries\n\n$$\ns_n=C(n+2,n)=\\frac{3}{n+3}\\binom{2n+2}{n},\\qquad n\\in\\mathbb{N}.\n$$\n\nDoes there exist a sequence $(G_n)_{n\\ge 0}$ of finite directed labeled rooted trees satisfying all three conditions below?\n\n1. The graph $G_0$ has one vertex labeled $0$ and no edges. For every $n\\ge 1$, the graph $G_n$ retains the old vertices, edges and labels of $G_{n-1}$ and adds exactly $s_n$ distinct vertices, all labeled $n$.\n2. For every $n\\ge 0$ and every vertex $v$ of $G_n$, there exists $k\\in\\{0,\\ldots,n\\}$ and an isomorphism $\\phi$ from $G_k$ onto the subtree of $G_n$ rooted at $v$. It maps the root of $G_k$ to $v$, preserves directed edges in both directions, and shifts every label by the label of $v$. Writing $\\lambda$ for the vertex labels, for every $u\\in V(G_k)$ it satisfies\n   $$\n   \\lambda(\\phi(u))=\\lambda(u)+\\lambda(v).\n   $$\n3. For every $n\\ge 0$, each leaf of $G_n$ has label $n$.",
@@ -42,7 +23,50 @@
           "title": "卡特兰三角形第二条对角线的广义作用图",
           "value": "形式化这个存在性命题可统一核验第二条对角线所有阶段的新增顶点计数、子树的统一移标和叶子条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The count is one at n = 0 and the root is the only vertex of G₀. Axiom 1 uses the step from n to n + 1 for every positive stage. Axiom 2 permits k = 0 and k = n and uses zero parent steps to include the subtree root. Axiom 3 applies at n = 0.",
+        "correspondence": {
+          "conclusion": "The single existential conclusion is a sequence of such trees with all three axioms at every stage.",
+          "correspondence": "The registered English statement and assumptions are verbatim in the frozen README. The Chinese text preserves the sequence, all stage and vertex quantifiers, the isomorphism direction, the shift equation and the leaf convention. The frozen Lean target packs the same data into nested finite sets with shared parent and label maps.",
+          "definitions": "Definition 1.5 supplies the induced descendant subtree on p. 3. Definition 1.7 supplies the three axioms on p. 4. Definition 3.1 gives C(r,k) on p. 9, and the indexing before Example 3.6 on p. 12 gives C(n+2,n). The discussion before Figure 7 on p. 16 illustrates a common upward label shift.",
+          "hypotheses": "The sequence starts at zero. Vertices in each stage form a finite rooted tree with edges directed away from the root and natural-number labels. Stages extend by adding vertices. Parent closure and iteration to the common root express the tree condition.",
+          "reviewer": "site-review-vgHhH35S0H1PHwEv7GBXxPmxQmFo7VH4DkBoNO0cjSk",
+          "scope": "The question concerns the full second diagonal and an arbitrary witnessing graph sequence. The primary reference dates the question to arXiv v1. The registered written-proof reference credits the later corpus construction, supported by its local written proof.",
+          "source_statement": "Caldwell et al., Catalan Number Sequences and Generalized Action Graphs, arXiv:2507.22719v1 dated 30 July 2025, DOI 10.48550/arXiv.2507.22719. The unnumbered question follows the proof of Proposition 3.7 and precedes §4, on printed and PDF page 13. The registered public source is https://arxiv.org/pdf/2507.22719v1#page=13."
+        },
+        "dependencies": "The review uses the pinned paper, the frozen README and Target.lean, the registered bilingual text and references, and the prior corpus review with its written proof. The Lean encoding uses Finset, Nat.choose and Function.iterate. The scope and attribution checks were performed by static inspection.",
+        "domains": "Stages, labels, vertices and iteration lengths use natural numbers. A stage uses Finset ℕ, so vertex identities are distinct. A nested sequence of finite trees can be numbered by birth stage with a finite block of fresh numbers at each stage.",
+        "evidence": {
+          "audit_sha256": "6a5db45f098f27f6b6385bcf9a033a87f59aee0aad0d6245785196b448f4d76b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd4989fa19f8aade81baba1a6c00b4c863a00e16d1928e726080491e4dd61810"
+        },
+        "nonvacuity": "The singleton root persists at every stage, with positive birth counts at positive stages. The finite-word construction provides a paper witness. Each word has natural weight, the root is the empty word, and a weight-one letter supplies a child to every vertex with weight below the stage.",
+        "preparer": "site-publication-b1f5b454f600f24dfafad9e790b2a2e7fe281351",
+        "reviewer": "site-review-vgHhH35S0H1PHwEv7GBXxPmxQmFo7VH4DkBoNO0cjSk",
+        "source_sha256": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e",
+        "target_digest": "a0b534829251401f10f9edb6027c10d36fb0570f005e6cd86f624a4ec3977359"
+      },
+      "source": {
+        "authors": [
+          "Drew Caldwell",
+          "Ali Cochran",
+          "Nathan Glisson",
+          "Bryce Jennings",
+          "Katy McDicken",
+          "Luke Proctor",
+          "Sarah Klanderman",
+          "Amelia Tebbe"
+        ],
+        "locator": "Section 3.2, printed page and PDF page 13, the unnumbered question after the proof of Proposition 3.7.",
+        "path": "README.md",
+        "prior_credit": "Caldwell and coauthors pose the question in arXiv v1. The Caldwell corpus review gives the generating function and the construction by vertex age. The accompanying written proof spells out the vertices as finite words and proves all three axioms.",
+        "revision": "b1f5b454f600f24dfafad9e790b2a2e7fe281351",
+        "sha256": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e"
+      },
+      "state": "ready",
+      "target_digest": "a0b534829251401f10f9edb6027c10d36fb0570f005e6cd86f624a4ec3977359"
     }
   }
 }
