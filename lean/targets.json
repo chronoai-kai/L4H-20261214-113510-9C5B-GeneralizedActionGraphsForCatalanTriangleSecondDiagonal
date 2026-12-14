@@ -9,5 +9,40 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113510-9C5B-GeneralizedActionGraphsForCatalanTriangleSecondDiagonal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a0b534829251401f10f9edb6027c10d36fb0570f005e6cd86f624a4ec3977359",
+      "source": {
+        "revision": "b1f5b454f600f24dfafad9e790b2a2e7fe281351",
+        "path": "README.md",
+        "sha256": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e",
+        "authors": [
+          "Drew Caldwell",
+          "Ali Cochran",
+          "Nathan Glisson",
+          "Bryce Jennings",
+          "Katy McDicken",
+          "Luke Proctor",
+          "Sarah Klanderman",
+          "Amelia Tebbe"
+        ],
+        "locator": "Section 3.2, printed page and PDF page 13, the unnumbered question after the proof of Proposition 3.7.",
+        "prior_credit": "Caldwell and coauthors pose the question in arXiv v1. The Caldwell corpus review gives the generating function and the construction by vertex age. The accompanying written proof spells out the vertices as finite words and proves all three axioms."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $C(r,k)$ denote the entry in row $r$ and column $k$ of Catalan’s triangle. The second diagonal in the paper has entries\n\n$$\ns_n=C(n+2,n)=\\frac{3}{n+3}\\binom{2n+2}{n},\\qquad n\\in\\mathbb{N}.\n$$\n\nDoes there exist a sequence $(G_n)_{n\\ge 0}$ of finite directed labeled rooted trees satisfying all three conditions below?\n\n1. The graph $G_0$ has one vertex labeled $0$ and no edges. For every $n\\ge 1$, the graph $G_n$ retains the old vertices, edges and labels of $G_{n-1}$ and adds exactly $s_n$ distinct vertices, all labeled $n$.\n2. For every $n\\ge 0$ and every vertex $v$ of $G_n$, there exists $k\\in\\{0,\\ldots,n\\}$ and an isomorphism $\\phi$ from $G_k$ onto the subtree of $G_n$ rooted at $v$. It maps the root of $G_k$ to $v$, preserves directed edges in both directions, and shifts every label by the label of $v$. Writing $\\lambda$ for the vertex labels, for every $u\\in V(G_k)$ it satisfies\n   $$\n   \\lambda(\\phi(u))=\\lambda(u)+\\lambda(v).\n   $$\n3. For every $n\\ge 0$, each leaf of $G_n$ has label $n$.",
+          "title": "Generalized action graphs for the second diagonal of Catalan’s triangle",
+          "value": "Formalizing the existence claim verifies the second diagonal case across every stage, with the birth counts, the uniform label shifts and the leaf condition in the same goal."
+        },
+        "zh": {
+          "statement": "设 $C(r,k)$ 是卡特兰三角形第 $r$ 行、第 $k$ 列的元素。按论文中的编号，第二条对角线的数列为\n\n$$\ns_n=C(n+2,n)=\\frac{3}{n+3}\\binom{2n+2}{n},\\qquad n\\in\\mathbb{N}.\n$$\n\n是否存在一列有限有向标号根树 $(G_n)_{n\\ge 0}$，同时满足以下三条条件？\n\n1. $G_0$ 只有一个标为 $0$ 的顶点，且无边。对每个 $n\\ge 1$，$G_n$ 保留 $G_{n-1}$ 的原有顶点、边和标签，新增恰好 $s_n$ 个不同的顶点，且它们都标为 $n$。\n2. 对每个 $n\\ge 0$ 和 $G_n$ 的每个顶点 $v$，存在 $k\\in\\{0,\\ldots,n\\}$ 和一个从 $G_k$ 到 $G_n$ 中以 $v$ 为根的子树的同构 $\\phi$。它将 $G_k$ 的根映到 $v$，双向保持有向边，并将所有顶点的标签统一增加 $v$ 的标签。记顶点标签为 $\\lambda$，则对每个 $u\\in V(G_k)$，\n   $$\n   \\lambda(\\phi(u))=\\lambda(u)+\\lambda(v).\n   $$\n3. 对每个 $n\\ge 0$，$G_n$ 的每个叶子都标为 $n$。",
+          "title": "卡特兰三角形第二条对角线的广义作用图",
+          "value": "形式化这个存在性命题可统一核验第二条对角线所有阶段的新增顶点计数、子树的统一移标和叶子条件。"
+        }
+      }
+    }
+  }
 }
