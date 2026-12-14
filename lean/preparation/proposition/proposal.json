@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "s_n=C(n+2,n)=\\frac{3}{n+3}\\binom{2n+2}{n},\\qquad n\\in\\mathbb{N}.",
+      "id": "birth-count",
+      "lean_fragment": "def CaldwellSecondDiagonal.birthCount (n : ℕ) : ℕ :=\n  Nat.choose (2 * n + 2) n -\n    (if n = 0 then 0 else Nat.choose (2 * n + 2) (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a sequence $(G_n)_{n\\ge 0}$",
+      "id": "existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (vertices : ℕ → Finset ℕ) (root : ℕ) (parent label : ℕ → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite directed labeled rooted trees",
+      "id": "rooted-trees",
+      "lean_fragment": "    (∀ (n : ℕ) (v : ℕ), v ∈ vertices n →\n      parent v ∈ vertices n ∧ ∃ d : ℕ, (parent^[d]) v = root) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The graph $G_0$ has one vertex labeled $0$ and no edges. For every $n\\ge 1$, the graph $G_n$ retains the old vertices, edges and labels of $G_{n-1}$ and adds exactly $s_n$ distinct vertices, all labeled $n$.",
+      "id": "axiom-1",
+      "lean_fragment": "    vertices 0 = {root} ∧ label root = 0 ∧ parent root = root ∧\n    -- Axiom 1. The shared parent and label maps preserve the old graph.\n    (∀ n : ℕ, vertices n ⊆ vertices (n + 1) ∧\n      (vertices (n + 1) \\ vertices n).card = CaldwellSecondDiagonal.birthCount (n + 1) ∧\n      ∀ v ∈ vertices (n + 1) \\ vertices n, label v = n + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $n\\ge 0$ and every vertex $v$ of $G_n$, there exists $k\\in\\{0,\\ldots,n\\}$ and an isomorphism $\\phi$ from $G_k$ onto the subtree of $G_n$ rooted at $v$.",
+      "id": "axiom-2",
+      "lean_fragment": "    (∀ (n : ℕ) (v : ℕ), v ∈ vertices n →\n      ∃ k : ℕ, k ≤ n ∧ CaldwellSecondDiagonal.HasShiftedSubtree (vertices k) (vertices n) root parent label v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It maps the root of $G_k$ to $v$, preserves directed edges in both directions, and shifts every label by the label of $v$. Writing $\\lambda$ for the vertex labels, for every $u\\in V(G_k)$ it satisfies\n   $$\n   \\lambda(\\phi(u))=\\lambda(u)+\\lambda(v).\n   $$",
+      "id": "axiom-2-isomorphism",
+      "lean_fragment": "def CaldwellSecondDiagonal.HasShiftedSubtree (earlier current : Finset ℕ) (root : ℕ)\n    (parent label : ℕ → ℕ) (v : ℕ) : Prop :=\n  ∃ f : {u : ℕ // u ∈ earlier} ≃ {u : ℕ // CaldwellSecondDiagonal.IsSubtreeVertex current parent v u},\n    (∃ r : {u : ℕ // u ∈ earlier}, r.val = root ∧ (f r).val = v) ∧\n    (∀ a b, CaldwellSecondDiagonal.IsEdge root parent a.val b.val ↔\n      CaldwellSecondDiagonal.IsEdge root parent (f a).val (f b).val) ∧\n    (∀ a, label (f a).val = label a.val + label v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every $n\\ge 0$, each leaf of $G_n$ has label $n$.",
+      "id": "axiom-3",
+      "lean_fragment": "    (∀ (n : ℕ) (v : ℕ), v ∈ vertices n →\n      (∀ w ∈ vertices n, ¬ CaldwellSecondDiagonal.IsEdge root parent v w) → label v = n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1f5b454f600f24dfafad9e790b2a2e7fe281351",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the existence of the whole graph sequence and includes all three axioms. It provides one target for a proof of existence or a proof of impossibility.",
+      "credit": "Drew Caldwell, Ali Cochran, Nathan Glisson, Bryce Jennings, Katy McDicken, Luke Proctor, Sarah Klanderman, and Amelia Tebbe posed the question in arXiv 2507.22719v1, §3.2, p. 13. The Caldwell corpus review gives the generating-function and vertex-age construction. The accompanying written proof presents the construction as finite words and verifies the three axioms. Its registered citation identifies the local paper-proof.md.",
+      "motivation": "Caldwell and coauthors ask whether the second diagonal of Catalan’s triangle admits generalized action graphs. An answer must cover the birth count, the uniformly relabeled rooted subtrees and the leaf condition at every stage.",
+      "statement": "Let $C(r,k)$ denote the entry in row $r$ and column $k$ of Catalan’s triangle. The second diagonal in the paper has entries\n\n$$\ns_n=C(n+2,n)=\\frac{3}{n+3}\\binom{2n+2}{n},\\qquad n\\in\\mathbb{N}.\n$$\n\nDoes there exist a sequence $(G_n)_{n\\ge 0}$ of finite directed labeled rooted trees satisfying all three conditions below?\n\n1. The graph $G_0$ has one vertex labeled $0$ and no edges. For every $n\\ge 1$, the graph $G_n$ retains the old vertices, edges and labels of $G_{n-1}$ and adds exactly $s_n$ distinct vertices, all labeled $n$.\n2. For every $n\\ge 0$ and every vertex $v$ of $G_n$, there exists $k\\in\\{0,\\ldots,n\\}$ and an isomorphism $\\phi$ from $G_k$ onto the subtree of $G_n$ rooted at $v$. It maps the root of $G_k$ to $v$, preserves directed edges in both directions, and shifts every label by the label of $v$. Writing $\\lambda$ for the vertex labels, for every $u\\in V(G_k)$ it satisfies\n   $$\n   \\lambda(\\phi(u))=\\lambda(u)+\\lambda(v).\n   $$\n3. For every $n\\ge 0$, each leaf of $G_n$ has label $n$.",
+      "title": "Generalized action graphs for the second diagonal of Catalan’s triangle"
+    },
+    "zh": {
+      "contribution": "冻结命题把整列图的存在性和三条公理写成一个目标，可以提交存在性证明，也可以证明这类图列不存在。",
+      "credit": "Drew Caldwell、Ali Cochran、Nathan Glisson、Bryce Jennings、Katy McDicken、Luke Proctor、Sarah Klanderman 和 Amelia Tebbe 在 arXiv 2507.22719v1 第 3.2 节第 13 页提出原问。Caldwell 专题审阅给出生成函数和按顶点年龄生长的构造，随附书面证明把构造写成有限词并验证三条公理。登记的书面证明引文定位于本地的 paper-proof.md。",
+      "motivation": "Caldwell 等人询问卡特兰三角形的第二条对角线能否生成广义作用图。答案需要覆盖每个阶段的新增顶点计数、根子树的统一移标同构和叶子条件。",
+      "statement": "设 $C(r,k)$ 是卡特兰三角形第 $r$ 行、第 $k$ 列的元素。按论文中的编号，第二条对角线的数列为\n\n$$\ns_n=C(n+2,n)=\\frac{3}{n+3}\\binom{2n+2}{n},\\qquad n\\in\\mathbb{N}.\n$$\n\n是否存在一列有限有向标号根树 $(G_n)_{n\\ge 0}$，同时满足以下三条条件？\n\n1. $G_0$ 只有一个标为 $0$ 的顶点，且无边。对每个 $n\\ge 1$，$G_n$ 保留 $G_{n-1}$ 的原有顶点、边和标签，新增恰好 $s_n$ 个不同的顶点，且它们都标为 $n$。\n2. 对每个 $n\\ge 0$ 和 $G_n$ 的每个顶点 $v$，存在 $k\\in\\{0,\\ldots,n\\}$ 和一个从 $G_k$ 到 $G_n$ 中以 $v$ 为根的子树的同构 $\\phi$。它将 $G_k$ 的根映到 $v$，双向保持有向边，并将所有顶点的标签统一增加 $v$ 的标签。记顶点标签为 $\\lambda$，则对每个 $u\\in V(G_k)$，\n   $$\n   \\lambda(\\phi(u))=\\lambda(u)+\\lambda(v).\n   $$\n3. 对每个 $n\\ge 0$，$G_n$ 的每个叶子都标为 $n$。",
+      "title": "卡特兰三角形第二条对角线的广义作用图"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113510-9C5B-GeneralizedActionGraphsForCatalanTriangleSecondDiagonal",
+  "review_scope": {
+    "boundary_cases": "The count is one at n = 0 and the root is the only vertex of G₀. Axiom 1 uses the step from n to n + 1 for every positive stage. Axiom 2 permits k = 0 and k = n and uses zero parent steps to include the subtree root. Axiom 3 applies at n = 0.",
+    "correspondence": {
+      "conclusion": "The single existential conclusion is a sequence of such trees with all three axioms at every stage.",
+      "correspondence": "The registered English statement and assumptions are verbatim in the frozen README. The Chinese text preserves the sequence, all stage and vertex quantifiers, the isomorphism direction, the shift equation and the leaf convention. The frozen Lean target packs the same data into nested finite sets with shared parent and label maps.",
+      "definitions": "Definition 1.5 supplies the induced descendant subtree on p. 3. Definition 1.7 supplies the three axioms on p. 4. Definition 3.1 gives C(r,k) on p. 9, and the indexing before Example 3.6 on p. 12 gives C(n+2,n). The discussion before Figure 7 on p. 16 illustrates a common upward label shift.",
+      "hypotheses": "The sequence starts at zero. Vertices in each stage form a finite rooted tree with edges directed away from the root and natural-number labels. Stages extend by adding vertices. Parent closure and iteration to the common root express the tree condition.",
+      "reviewer": "site-review-vgHhH35S0H1PHwEv7GBXxPmxQmFo7VH4DkBoNO0cjSk",
+      "scope": "The question concerns the full second diagonal and an arbitrary witnessing graph sequence. The primary reference dates the question to arXiv v1. The registered written-proof reference credits the later corpus construction, supported by its local written proof.",
+      "source_statement": "Caldwell et al., Catalan Number Sequences and Generalized Action Graphs, arXiv:2507.22719v1 dated 30 July 2025, DOI 10.48550/arXiv.2507.22719. The unnumbered question follows the proof of Proposition 3.7 and precedes §4, on printed and PDF page 13. The registered public source is https://arxiv.org/pdf/2507.22719v1#page=13."
+    },
+    "dependencies": "The review uses the pinned paper, the frozen README and Target.lean, the registered bilingual text and references, and the prior corpus review with its written proof. The Lean encoding uses Finset, Nat.choose and Function.iterate. The scope and attribution checks were performed by static inspection.",
+    "domains": "Stages, labels, vertices and iteration lengths use natural numbers. A stage uses Finset ℕ, so vertex identities are distinct. A nested sequence of finite trees can be numbered by birth stage with a finite block of fresh numbers at each stage.",
+    "nonvacuity": "The singleton root persists at every stage, with positive birth counts at positive stages. The finite-word construction provides a paper witness. Each word has natural weight, the root is the empty word, and a weight-one letter supplies a child to every vertex with weight below the stage.",
+    "preparer": "site-publication-b1f5b454f600f24dfafad9e790b2a2e7fe281351",
+    "reviewer": "site-review-vgHhH35S0H1PHwEv7GBXxPmxQmFo7VH4DkBoNO0cjSk",
+    "source_sha256": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e",
+    "target_digest": "a0b534829251401f10f9edb6027c10d36fb0570f005e6cd86f624a4ec3977359"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Drew Caldwell",
+      "Ali Cochran",
+      "Nathan Glisson",
+      "Bryce Jennings",
+      "Katy McDicken",
+      "Luke Proctor",
+      "Sarah Klanderman",
+      "Amelia Tebbe"
+    ],
+    "locator": "Section 3.2, printed page and PDF page 13, the unnumbered question after the proof of Proposition 3.7.",
+    "path": "README.md",
+    "prior_credit": "Caldwell and coauthors pose the question in arXiv v1. The Caldwell corpus review gives the generating function and the construction by vertex age. The accompanying written proof spells out the vertices as finite words and proves all three axioms.",
+    "revision": "b1f5b454f600f24dfafad9e790b2a2e7fe281351",
+    "sha256": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e"
+  },
+  "source_digest": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e",
+  "sources": {
+    "README.md": {
+      "sha256": "62f8be7961e2372c6931cbf0ad321c830f48257a18a97e2f28b22b5d7fa8309e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.SDiff\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Logic.Function.Iterate\n\n/-- The Catalan triangle entry at row n + 2 and column n, as a binomial difference. -/\ndef CaldwellSecondDiagonal.birthCount (n : ℕ) : ℕ :=\n  Nat.choose (2 * n + 2) n -\n    (if n = 0 then 0 else Nat.choose (2 * n + 2) (n - 1))\n\n/-- The edge from u to v in a stage containing both vertices.\nThe root has no incoming edge. -/\ndef CaldwellSecondDiagonal.IsEdge (root : ℕ) (parent : ℕ → ℕ) (u v : ℕ) : Prop :=\n  v ≠ root ∧ parent v = u\n\n/-- Membership in the subtree rooted at v, including v by zero parent steps. -/\ndef CaldwellSecondDiagonal.IsSubtreeVertex (vertices : Finset ℕ) (parent : ℕ → ℕ) (v u : ℕ) : Prop :=\n  u ∈ vertices ∧ ∃ d : ℕ, (parent^[d]) u = v\n\n/-- The earlier stage is isomorphic to the induced subtree at v,\nwith all labels increased by the label of v. -/\ndef CaldwellSecondDiagonal.HasShiftedSubtree (earlier current : Finset ℕ) (root : ℕ)\n    (parent label : ℕ → ℕ) (v : ℕ) : Prop :=\n  ∃ f : {u : ℕ // u ∈ earlier} ≃ {u : ℕ // CaldwellSecondDiagonal.IsSubtreeVertex current parent v u},\n    (∃ r : {u : ℕ // u ∈ earlier}, r.val = root ∧ (f r).val = v) ∧\n    (∀ a b, CaldwellSecondDiagonal.IsEdge root parent a.val b.val ↔\n      CaldwellSecondDiagonal.IsEdge root parent (f a).val (f b).val) ∧\n    (∀ a, label (f a).val = label a.val + label v)\n\n/-- Caldwell et al., §3.2, p. 13, the existence question for the second diagonal. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (vertices : ℕ → Finset ℕ) (root : ℕ) (parent label : ℕ → ℕ),\n    -- The root's parent is a bookkeeping value excluded from the edge relation.\n    vertices 0 = {root} ∧ label root = 0 ∧ parent root = root ∧\n    -- Axiom 1. The shared parent and label maps preserve the old graph.\n    (∀ n : ℕ, vertices n ⊆ vertices (n + 1) ∧\n      (vertices (n + 1) \\ vertices n).card = CaldwellSecondDiagonal.birthCount (n + 1) ∧\n      ∀ v ∈ vertices (n + 1) \\ vertices n, label v = n + 1) ∧\n    -- Each stage is an outward rooted tree.\n    (∀ (n : ℕ) (v : ℕ), v ∈ vertices n →\n      parent v ∈ vertices n ∧ ∃ d : ℕ, (parent^[d]) v = root) ∧\n    -- Axiom 2. Compare the whole rooted subtree with an earlier or current stage.\n    (∀ (n : ℕ) (v : ℕ), v ∈ vertices n →\n      ∃ k : ℕ, k ≤ n ∧ CaldwellSecondDiagonal.HasShiftedSubtree (vertices k) (vertices n) root parent label v) ∧\n    -- Axiom 3. Every vertex with no outgoing edge has the stage label.\n    (∀ (n : ℕ) (v : ℕ), v ∈ vertices n →\n      (∀ w ∈ vertices n, ¬ CaldwellSecondDiagonal.IsEdge root parent v w) → label v = n)\n",
+    "state": "preparing",
+    "target_digest": "a0b534829251401f10f9edb6027c10d36fb0570f005e6cd86f624a4ec3977359"
+  },
+  "target_id": "proposition"
+}
